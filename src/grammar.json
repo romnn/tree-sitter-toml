@@ -403,8 +403,13 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "_multiline_basic_string_end"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_multiline_basic_string_end"
+          },
+          "named": false,
+          "value": "\"\"\""
         }
       ]
     },
@@ -502,8 +507,13 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "_multiline_literal_string_end"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_multiline_literal_string_end"
+          },
+          "named": false,
+          "value": "'''"
         }
       ]
     },
@@ -834,5 +844,6 @@
     }
   ],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }

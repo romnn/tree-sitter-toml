@@ -116,7 +116,9 @@ module.exports = grammar({
             alias($._escape_line_ending, $.escape_sequence),
           ),
         ),
-        $._multiline_basic_string_end,
+        // The closing quotes are a node of their own, as the opening ones are, so that an
+        // editor that leaves a string's children out of an injection strips both.
+        alias($._multiline_basic_string_end, '"""'),
       ),
     escape_sequence: $ =>
       token.immediate(/\\([btnfr"\\]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})/),
@@ -143,7 +145,7 @@ module.exports = grammar({
             token.immediate(newline),
           ),
         ),
-        $._multiline_literal_string_end,
+        alias($._multiline_literal_string_end, '\'\'\''),
       ),
 
     integer: $ =>
